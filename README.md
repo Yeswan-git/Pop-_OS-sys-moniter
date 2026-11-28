@@ -6,10 +6,10 @@ Lightweight native Rust COSMIC top-panel applet displaying real-time CPU usage, 
 
 1. Download the latest `cosmic-applet-sysmon-v*-popos-24.04-x86_64.tar.gz` from **Releases**.
 2. Extract and run:
-   ```bash
-   tar -xzf cosmic-applet-sysmon-*.tar.gz
-   cd cosmic-applet-sysmon-*
-   ./install.sh
+```bash
+tar -xzf cosmic-applet-sysmon-*.tar.gz
+cd cosmic-applet-sysmon-*
+./install.sh
 ```
 3. Enable in **Settings -> Desktop -> Panel -> Configure panel applets -> Add applet -> System Monitor**.
 
