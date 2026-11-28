@@ -1,0 +1,46 @@
+name: Build & Publish Stable Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install COSMIC / Wayland build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libxkbcommon-dev libwayland-dev
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Package release tarball
+        run: |
+          PKG="cosmic-applet-sysmon-${GITHUB_REF_NAME}-popos-24.04-x86_64"
+          mkdir -p "$PKG"
+          cp target/release/cosmic-applet-sysmon "$PKG/"
+          cp data/io.github.local.CosmicAppletSysmon.desktop "$PKG/"
+          cp install.sh "$PKG/"
+          chmod +x "$PKG/install.sh"
+          tar -czf "${PKG}.tar.gz" "$PKG"
+          sha256sum "${PKG}.tar.gz" > "${PKG}.tar.gz.sha256"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            cosmic-applet-sysmon-*.tar.gz
+            cosmic-applet-sysmon-*.tar.gz.sha256
