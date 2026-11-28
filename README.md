@@ -1,11 +1,22 @@
-<div align="center">
+# COSMIC System Monitor Applet (Pop!_OS 24.04)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Lightweight native Rust COSMIC top-panel applet displaying real-time CPU usage, RAM usage, and Download/Upload speed by reading `/proc` directly every 2 seconds.
 
-  <h1>Built with AI Studio</h2>
+## Quick Install (from GitHub Releases)
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1. Download the latest `cosmic-applet-sysmon-v*-popos-24.04-x86_64.tar.gz` from **Releases**.
+2. Extract and run:
+   ```bash
+   tar -xzf cosmic-applet-sysmon-*.tar.gz
+   cd cosmic-applet-sysmon-*
+   ./install.sh
+```
+3. Enable in **Settings -> Desktop -> Panel -> Configure panel applets -> Add applet -> System Monitor**.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Build from Source
 
-</div>
+```bash
+sudo apt install -y build-essential pkg-config libxkbcommon-dev libwayland-dev
+cargo build --release
+./install.sh target/release/cosmic-applet-sysmon
+```
