@@ -1,0 +1,12 @@
+[package]
+name = "cosmic-applet-sysmon"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+libcosmic = { git = "https://github.com/pop-os/libcosmic.git", default-features = false, features = ["applet", "tokio", "wayland"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+opt-level = "z"
